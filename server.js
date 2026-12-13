@@ -81,6 +81,12 @@ app.use (bodyParser.urlencoded({ limit: '10mb', extended: false }))
 //db.on('error', error => console.error(error))
 //db.once('open', () => console.log('connected to mongoose'))
 
+// Betriebsurlaub
+app.use((req, res, next) => {
+    res.locals.shopOpen = new Date() >= new Date('2027-01-05T00:00:00+01:00')
+    next()
+})
+
 app.use('/', routerIndex)
 //app.use('/authors', routerAuthor)
 //app.use('/books', routerBook)

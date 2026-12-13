@@ -9,11 +9,17 @@ const products = require('../config/products');
 const p = products.pinobeep_two_color_45v;
 
 router.post('/pay', async(req, res) =>{
+    if (!res.locals.shopOpen) {
+        return res.redirect('/#checkout')
+    }
+
     try {
       const url = await paypal.createOrder()
       res.redirect(url)
     } catch (error) {
-      res.send('Meine Error Meldung: ' + error)
+      //res.send('Meine Error Meldung: ' + error)
+      console.error(error)
+      res.status(500).send('Zahlung konnte nicht erstellt werden.')
     }
   })
   

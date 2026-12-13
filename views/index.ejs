@@ -525,13 +525,33 @@
 
               <div class="text-center mt-4">
                 <!-- Wenn es wirklich zahlt: in ein <a> mit echter PayPal-URL oder Form submit umwandeln -->
-                <form action="/orders/pay" method="POST">
-                  <button type="submit"
-                    class="btn btn-primary btn-lg w-100 rounded-3 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-paypal fs-4" aria-hidden="true"></i>
-                    Mit PayPal bezahlen
-                  </button>
-                </form>
+                <% if (shopOpen) { %>
+
+                  <form action="/orders/pay" method="POST">
+                    <button type="submit"
+                      class="btn btn-primary btn-lg w-100 rounded-3 d-flex align-items-center justify-content-center gap-2">
+                      <i class="bi bi-paypal fs-4" aria-hidden="true"></i>
+                      Mit PayPal bezahlen
+                    </button>
+                  </form>
+
+                  <p class="text-muted small mt-3 mb-0">
+                    Sie werden sicher zu PayPal weitergeleitet
+                  </p>
+
+                <% } else { %>
+
+                  <div class="alert alert-warning rounded-3 mb-0">
+                    <i class="bi bi-calendar-event fs-3"></i>
+                    <h5 class="mt-2 fw-bold">Wir machen Betriebsurlaub!</h5>
+                    <p class="mb-0">
+                      Ab dem <strong>5. Januar 2027</strong>
+                      sind Bestellungen wieder möglich.
+                    </p>
+                  </div>
+
+                <% } %>
+                
 
                 <p class="text-muted small mt-3 mb-0">
                   Sie werden sicher zu PayPal weitergeleitet
